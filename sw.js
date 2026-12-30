@@ -1,45 +1,36 @@
-const CACHE_NAME = 'eki-apps-offline-v1';
+const CACHE_NAME = 'jack4u-apps-v2';
 const ASSETS_TO_CACHE = [
+  './',
+  './index.html',
   './kalkulator.html',
   './todolist.html',
   './servis.html',
+  './nota.html',
   './manifest-kalkulator.json',
   './manifest-todolist.json',
   './manifest-servis.json',
+  './manifest-nota.json',
   './icon-512.png'
 ];
 
-// 1. Simpan semua file aplikasi ke memori HP/laptop saat pertama kali dibuka
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS_TO_CACHE);
-    })
-  );
   self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS_TO_CACHE))
+  );
 });
 
-// 2. Hapus cache versi lama jika nanti ada pembaruan aplikasi
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames.map((cache) => {
-          if (cache !== CACHE_NAME) {
-            return caches.delete(cache);
-          }
-        })
-      );
-    })
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    )
   );
   self.clients.claim();
 });
 
-// 3. Ambil dari memori lokal (offline) jika internet mati
 self.addEventListener('fetch', (event) => {
   event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      return cachedResponse || fetch(event.request);
-    })
+    caches.match(event.request).then((cached) => cached || fetch(event.request))
   );
 });

@@ -1,207 +1,336 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Diagnosa Servis & Oprek HP | Eki Zakaria</title>
-    <link rel="manifest" href="manifest-servis.json">
-    <meta name="theme-color" content="#090d16">
-    <link rel="icon" type="image/png" href="favicon.png">
-    <style>
-        :root {
-            --bg-primary: #0f172a;
-            --bg-card: #1e293b;
-            --bg-input: #0f172a;
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
-            --accent: #38bdf8;
-            --accent-hover: #0284c7;
-            --success: #22c55e;
-            --warning: #f59e0b;
-            --border: #334155;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: var(--bg-primary); color: var(--text-primary); min-height: 100vh; padding: 1.5rem; }
-        .container { max-width: 720px; margin: 0 auto; }
-
-        .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
-        .back-btn {
-            color: var(--accent); text-decoration: none; font-size: 0.9rem; font-weight: 600;
-            padding: 0.5rem 0.9rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-card);
-        }
-        .back-btn:hover { border-color: var(--accent); }
-
-        .card {
-            background: var(--bg-card); padding: 1.5rem; border-radius: 14px;
-            border: 1px solid var(--border); margin-bottom: 1.2rem;
-        }
-        .card h1 { font-size: 1.5rem; margin-bottom: 0.3rem; }
-        .card p.sub { color: var(--text-secondary); font-size: 0.9rem; }
-
-        .symptom-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 0.75rem; margin-top: 1.2rem;
-        }
-        .symptom-btn {
-            background: var(--bg-input); border: 1px solid var(--border); color: var(--text-primary);
-            padding: 0.9rem; border-radius: 10px; text-align: left; cursor: pointer; transition: 0.2s;
-        }
-        .symptom-btn:hover, .symptom-btn.active {
-            border-color: var(--accent); background: rgba(56, 189, 248, 0.12);
-        }
-        .symptom-btn strong { display: block; font-size: 0.95rem; margin-bottom: 0.25rem; color: var(--accent); }
-        .symptom-btn span { font-size: 0.8rem; color: var(--text-secondary); }
-
-        .result-box {
-            display: none; background: rgba(15, 23, 42, 0.8); border-left: 4px solid var(--accent);
-            padding: 1.2rem; border-radius: 8px; margin-top: 1.2rem;
-        }
-        .result-box h3 { font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--accent); }
-        .result-box p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.6rem; line-height: 1.5; }
-        .badge-status {
-            display: inline-block; padding: 0.25rem 0.6rem; border-radius: 6px;
-            font-size: 0.75rem; font-weight: 700; margin-top: 0.3rem;
-        }
-        .status-ok { background: rgba(34, 197, 94, 0.15); color: var(--success); }
-        .status-warn { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
-
-        .form-group { margin-top: 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
-        input, textarea {
-            background: var(--bg-input); border: 1px solid var(--border); color: var(--text-primary);
-            padding: 0.75rem 1rem; border-radius: 8px; font-size: 0.95rem; outline: none; width: 100%;
-        }
-        input:focus, textarea:focus { border-color: var(--accent); }
-
-        .btn-wa {
-            background: var(--success); color: #0f172a; border: none; padding: 0.85rem;
-            border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.95rem; transition: 0.2s;
-        }
-        .btn-wa:hover { opacity: 0.9; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FixLab Servis & Oprek HP - Eki Zakaria</title>
+  <meta name="theme-color" content="#090d16" />
+  <link rel="manifest" href="manifest-servis.json" />
+  <link rel="icon" type="image/png" href="icon-512.png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090d16; --surface: #111827; --elev: #1e293b;
+      --text: #f8fafc; --muted: #94a3b8; --border: rgba(148,163,184,0.14);
+      --accent: #0ea5e9; --glow: rgba(14,165,233,0.18);
+      --success: #10b981; --warning: #f59e0b;
+    }
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #f1f5f9; --surface: #ffffff; --elev: #f8fafc;
+      --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
+      --accent: #0284c7; --glow: rgba(2,132,199,0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 88px; transition: 0.25s; }
+    header {
+      background: rgba(17,24,39,0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+      padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100;
+    }
+    [data-theme="light"] header { background: rgba(255,255,255,0.92); }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border); }
+    .brand h1 { font-size: 1rem; font-weight: 700; }
+    .brand p { font-size: 0.72rem; color: var(--accent); font-weight: 600; }
+    .icon-btn {
+      background: var(--elev); border: 1px solid var(--border); color: var(--text);
+      width: 38px; height: 38px; border-radius: 11px; display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .container { max-width: 520px; margin: 0 auto; padding: 16px; }
+    .hero-banner {
+      background: linear-gradient(145deg, var(--surface), var(--elev)); border: 1px solid var(--border);
+      border-radius: 18px; padding: 15px; margin-bottom: 16px; position: relative; overflow: hidden;
+    }
+    .hero-banner::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+    .hero-banner h2 { font-size: 0.92rem; margin-bottom: 5px; color: var(--accent); }
+    .hero-banner p { font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 16px; }
+    .card-title { font-size: 0.92rem; font-weight: 700; margin-bottom: 12px; }
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: 0.76rem; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--elev); color: var(--text); font-size: 0.9rem; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--glow); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn { width: 100%; padding: 13px; border: none; border-radius: 12px; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .symptom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .sym-btn {
+      background: var(--elev); border: 1px solid var(--border); color: var(--muted);
+      padding: 10px; border-radius: 12px; font-size: 0.78rem; font-weight: 600; text-align: left; cursor: pointer; transition: 0.15s;
+    }
+    .sym-btn.active { border-color: var(--accent); color: var(--accent); background: var(--glow); }
+    .diag-box { background: var(--elev); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-top: 12px; }
+    .diag-row { display: flex; justify-content: space-between; font-size: 0.82rem; padding: 6px 0; border-bottom: 1px solid var(--border); }
+    .diag-row:last-child { border-bottom: none; }
+    .est-preview {
+      background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.25);
+      border-radius: 12px; padding: 12px; margin-bottom: 14px; font-size: 0.82rem;
+    }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: rgba(17,24,39,0.92); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px; z-index: 100;
+    }
+    [data-theme="light"] .bottom-nav { background: rgba(255,255,255,0.95); }
+    .nav-item {
+      background: transparent; border: none; color: var(--muted); display: flex; flex-direction: column;
+      align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 600; padding: 6px 2px; cursor: pointer;
+    }
+    .nav-item svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .nav-item.active { color: var(--accent); }
+  </style>
 </head>
 <body>
+  <header>
+    <div class="brand">
+      <img src="icon-512.png" alt="Logo" />
+      <div>
+        <h1>FixLab Servis & Oprek</h1>
+        <p>Cek Estimasi & Booking Layanan HP</p>
+      </div>
+    </div>
+    <button type="button" class="icon-btn" id="themeToggle" title="Ganti Tema">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </header>
 
-<div class="container">
-    <div class="top-bar">
-        <a href="index.html" class="back-btn">&larr; Kembali ke Portofolio</a>
-        <span style="font-size: 0.85rem; color: var(--text-secondary);">By Eki Zakaria</span>
+  <div class="container">
+    <div class="hero-banner">
+      <h2>Spesialisasi Oprek & Reparasi Ringan</h2>
+      <p>Melayani UBL, Custom ROM, Custom Kernel, Root, serta ganti part non-solder (LCD, Baterai, Housing/Frame, Backdoor, Lem Ulang & Bersihkan Kamera). <em>*Belum melayani kerusakan IC mesin / micro-solder.</em></p>
     </div>
 
-    <div class="card">
-        <h1>Asisten Diagnosa Servis & Oprek HP</h1>
-        <p class="sub">Pilih kendala yang dialami perangkatmu untuk mengetahui analisa awal dan penanganannya.</p>
-
-        <div class="symptom-grid">
-            <button class="symptom-btn" onclick="showDiagnosis('lcd', this)">
-                <strong>Layar / LCD Bermasalah</strong>
-                <span>Pecah, bergaris, blank hitam, atau sentuhan error</span>
-            </button>
-            <button class="symptom-btn" onclick="showDiagnosis('baterai', this)">
-                <strong>Baterai & Charging</strong>
-                <span>Cepat habis, kembung, mati mendadak, atau susah dicas</span>
-            </button>
-            <button class="symptom-btn" onclick="showDiagnosis('software', this)">
-                <strong>Bootloop / Sistem Lemot</strong>
-                <span>Mentok logo, lupa pola/akun, atau aplikasi sering force close</span>
-            </button>
-            <button class="symptom-btn" onclick="showDiagnosis('oprek', this)">
-                <strong>Oprek & Custom ROM</strong>
-                <span>Unlock Bootloader (UBL), TWRP/OrangeFox, Root, Custom Kernel</span>
-            </button>
+    <!-- TAB 1: DIAGNOSA & ESTIMASI -->
+    <div id="tab-diag" class="tab-content active">
+      <div class="card">
+        <div class="card-title">1. Pilih Perangkat & Keluhan</div>
+        <div class="row-2">
+          <div class="form-group">
+            <label>Merk & Tipe HP Kamu</label>
+            <input type="text" id="diagModel" placeholder="Misal: Redmi Note 10" />
+          </div>
+          <div class="form-group">
+            <label>Kategori Layar / Seri</label>
+            <select id="diagTier" onchange="runDiagnosis()">
+              <option value="ips">Android Layar IPS</option>
+              <option value="amoled">Android Layar AMOLED</option>
+              <option value="iphone">iPhone Series</option>
+            </select>
+          </div>
         </div>
 
-        <div id="resultBox" class="result-box">
-            <h3 id="diagTitle"></h3>
-            <p id="diagDesc"></p>
-            <p id="diagAction" style="color: var(--text-primary);"></p>
-            <span id="diagBadge" class="badge-status"></span>
-        </div>
+        <label>Pilih Layanan / Masalah HP (Bisa Lebih Dari 1)</label>
+        <div class="symptom-grid" id="symptomGrid"></div>
+
+        <div id="diagResult" class="diag-box" style="display:none;"></div>
+        <button type="button" class="btn btn-accent" style="margin-top:12px;" onclick="goToBooking()">Lanjut Booking via WhatsApp →</button>
+      </div>
     </div>
 
-    <div class="card">
-        <h2 style="font-size: 1.2rem; margin-bottom: 0.3rem;">Konsultasi Langsung</h2>
-        <p class="sub">Isi tipe HP dan keluhanmu untuk bertanya estimasi biaya atau jadwal pengerjaan.</p>
+    <!-- TAB 2: FORM BOOKING WHATSAPP -->
+    <div id="tab-book" class="tab-content">
+      <div class="card">
+        <div class="card-title">2. Kirim Permintaan Servis ke Teknisi</div>
         <div class="form-group">
-            <input type="text" id="phoneModel" placeholder="Tipe HP (contoh: Redmi Note 10 / Samsung A50)">
-            <textarea id="phoneIssue" rows="3" placeholder="Jelaskan kronologi atau keluhan singkat..."></textarea>
-            <button class="btn-wa" onclick="sendWhatsApp()">Kirim Konsultasi via WhatsApp</button>
+          <label>Nama Kamu</label>
+          <input type="text" id="custName" placeholder="Masukkan nama panggilan" />
         </div>
+        <div class="form-group">
+          <label>Merk & Tipe HP Lengkap</label>
+          <input type="text" id="bookDevice" placeholder="Misal: Poco X3 Pro 8/256GB" />
+        </div>
+        <div class="form-group">
+          <label>Keluhan / Layanan yang Diinginkan</label>
+          <textarea id="bookIssue" rows="3" placeholder="Jelaskan keluhan atau layanan yang diinginkan..."></textarea>
+        </div>
+
+        <div class="est-preview">
+          <span style="color:var(--muted); display:block; font-size:0.74rem;">Perkiraan Biaya Awal (Konfirmasi final oleh teknisi):</span>
+          <strong id="bookEstText" style="color:var(--success); font-size:0.95rem;">Belum dipilih (Konsultasi dulu)</strong>
+        </div>
+
+        <button type="button" class="btn btn-success" onclick="sendBookingWA()">Kirim & Konsultasi via WhatsApp</button>
+      </div>
     </div>
-</div>
 
-<script>
-    const dataDiagnosa = {
-        lcd: {
-            title: 'Analisa: Kerusakan Modul Layar (LCD / Touchscreen)',
-            desc: 'Gejala seperti garis vertikal/hijau, layar pecah, atau layar gelap meski HP bergetar menandakan panel LCD atau soket fleksibel bermasalah.',
-            action: 'Penanganan: Penggantian satu set modul LCD baru (tersedia opsi kualitas standar hingga mendekati original).',
-            badge: 'Dapat Ditangani (Ganti Part)',
-            status: 'status-ok'
-        },
-        baterai: {
-            title: 'Analisa: Penurunan Kesehatan Baterai / Konektor Cas',
-            desc: 'Baterai yang sudah drop/kembung atau papan cas (board charging) yang kotor/aus menyebabkan daya tidak masuk stabil.',
-            action: 'Penanganan: Penggantian baterai baru atau penggantian papan fleksibel konektor cas tanpa solder mesin berat.',
-            badge: 'Dapat Ditangani (Ganti Part)',
-            status: 'status-ok'
-        },
-        software: {
-            title: 'Analisa: Kerusakan Sistem Operasi / Firmware',
-            desc: 'HP yang hanya berhenti di logo (bootloop) atau terasa sangat berat umumnya disebabkan file sistem corrupt atau memori penuh.',
-            action: 'Penanganan: Flashing ulang firmware resmi (Stock ROM), reset sistem bersih, dan optimasi performa.',
-            badge: 'Dapat Ditangani (Software)',
-            status: 'status-ok'
-        },
-        oprek: {
-            title: 'Analisa: Modifikasi Sistem Tingkat Lanjut (Oprek)',
-            desc: 'Cocok untuk kamu yang ingin memaksimalkan performa gaming, tampilan bersih tanpa iklan, atau memperpanjang umur update Android.',
-            action: 'Penanganan: Proses Unlock Bootloader (UBL), pemasangan Custom Recovery, Custom ROM, serta Custom Kernel sesuai tipe perangkat.',
-            badge: 'Spesialisasi Oprek',
-            status: 'status-ok'
-        }
-    };
+    <!-- TAB 3: PANDUAN & FAQ PELANGGAN -->
+    <div id="tab-faq" class="tab-content">
+      <div class="card">
+        <div class="card-title">Panduan Sebelum Servis / Oprek</div>
+        <div class="diag-box" style="margin-top:0;">
+          <div class="diag-row" style="flex-direction:column; gap:4px;">
+            <strong>1. Wajib Backup Data (Khusus UBL / Custom ROM)</strong>
+            <span style="color:var(--muted);">Proses Unlock Bootloader menghapus seluruh data internal HP. Pastikan foto, chat, dan dokumen penting sudah dicadangkan serta akun Mi Cloud / Google sudah logout.</span>
+          </div>
+          <div class="diag-row" style="flex-direction:column; gap:4px;">
+            <strong>2. Estimasi Waktu Pengerjaan</strong>
+            <span style="color:var(--muted);">Lem ulang, bersihkan kamera, ganti baterai/backdoor: ±30–45 menit. Ganti LCD/Housing: ±1–2 jam. Flashing ROM/Kernel (jika sudah UBL): ±1 jam.</span>
+          </div>
+          <div class="diag-row" style="flex-direction:column; gap:4px;">
+            <strong>3. Transparansi Harga & Sparepart</strong>
+                        <span style="color:var(--muted);">Angka di menu diagnosa adalah perkiraan awal. Harga pasti dan ketersediaan stok sparepart akan dikonfirmasi langsung lewat WhatsApp sebelum pengerjaan dimulai.</span>
+          </div>
+          <div class="diag-row" style="flex-direction:column; gap:4px;">
+            <strong>4. Ketentuan Garansi</strong>
+            <span style="color:var(--muted);">Garansi pemasangan sparepart diberikan sesuai kesepakatan dengan syarat segel utuh, fisik tidak pecah/retak, tidak terkena cairan, dan bukan bekas jatuh.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-    let selectedProblem = '';
+  <!-- Bottom Navigation Bar -->
+  <nav class="bottom-nav">
+    <button type="button" class="nav-item active" id="nav-diag" onclick="switchTab('diag', this)">
+      <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      <span>Diagnosa</span>
+    </button>
+    <button type="button" class="nav-item" id="nav-book" onclick="switchTab('book', this)">
+      <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Booking WA</span>
+    </button>
+    <button type="button" class="nav-item" id="nav-faq" onclick="switchTab('faq', this)">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      <span>Panduan</span>
+    </button>
+  </nav>
 
-    function showDiagnosis(key, btn) {
-        document.querySelectorAll('.symptom-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+  <script>
+    const TECHNICIAN_WA = '6287863054672'; // Ganti dengan nomor WhatsApp kamu
+    const formatRp = (num) => 'Rp ' + Math.round(num).toLocaleString('id-ID');
 
-        const info = dataDiagnosa[key];
-        selectedProblem = info.title;
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('sv_theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    themeToggle.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('sv_theme', next);
+    });
 
-        document.getElementById('diagTitle').textContent = info.title;
-        document.getElementById('diagDesc').textContent = info.desc;
-        document.getElementById('diagAction').textContent = info.action;
-
-        const badge = document.getElementById('diagBadge');
-        badge.textContent = info.badge;
-        badge.className = 'badge-status ' + info.status;
-
-        document.getElementById('resultBox').style.display = 'block';
+    function switchTab(tabId, el) {
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      el.classList.add('active');
     }
 
-    function sendWhatsApp() {
-        const model = document.getElementById('phoneModel').value.trim();
-        const issue = document.getElementById('phoneIssue').value.trim();
+    const symptomsDB = [
+      { id: 'lcd', label: 'LCD Pecah / Gelap / Sentuh Error', action: 'Ganti Modul LCD Baru + Lem Presisi', estTime: '± 1 - 2 Jam', base: { ips: 220000, amoled: 520000, iphone: 680000 } },
+      { id: 'bat', label: 'Baterai Drop / Kembung / Boros', action: 'Ganti Baterai Baru + Perekat', estTime: '± 30 - 45 Menit', base: { ips: 135000, amoled: 185000, iphone: 290000 } },
+      { id: 'body', label: 'Housing / Frame Bengkok / Backdoor', action: 'Ganti Housing / Bezel / Backdoor', estTime: '± 1 - 2 Jam', base: { ips: 140000, amoled: 190000, iphone: 320000 } },
+      { id: 'lem', label: 'LCD / Backdoor Ngangkat (Lem Lepas)', action: 'Bersihkan Sisa Lem + Lem Ulang Rapi', estTime: '± 30 - 45 Menit', base: { ips: 45000, amoled: 55000, iphone: 75000 } },
+      { id: 'cam', label: 'Kamera Buram / Berembun / Debu', action: 'Bongkar & Pembersihan Lensa Kamera', estTime: '± 30 Menit', base: { ips: 50000, amoled: 65000, iphone: 95000 } },
+      { id: 'cas', label: 'Port Cas Longgar / Mic Bermasalah', action: 'Ganti Papan Cas (Sub-Board)', estTime: '± 45 Menit', base: { ips: 110000, amoled: 150000, iphone: 240000 } },
+      { id: 'rom', label: 'Pasang Custom ROM / UBL / Bootloop', action: 'UBL + Custom Recovery + Custom ROM', estTime: '± 1 - 2 Jam', base: { ips: 85000, amoled: 100000, iphone: 120000 } },
+      { id: 'kernel', label: 'Custom Kernel / Root / Optimasi', action: 'Flash Custom Kernel / Magisk / Debloat', estTime: '± 45 - 60 Menit', base: { ips: 75000, amoled: 90000, iphone: 100000 } }
+    ];
 
-        if (!model || !issue) {
-            alert('Silakan isi tipe HP dan keluhannya terlebih dahulu.');
-            return;
-        }
+    let selectedSymptoms = [];
+    let currentEstRange = 'Belum dipilih (Konsultasi dulu)';
 
-        // GANTI NOMOR WHATSAPP DI BAWAH INI DENGAN NOMOR WA AKTIFMU (awali dengan 62)
-        const waNumber = '6287863054672';
-        const text = `Halo Eki, saya mau konsultasi servis/oprek HP:%0A• *Tipe HP:* ${encodeURIComponent(model)}%0A• *Kategori:* ${encodeURIComponent(selectedProblem || 'Umum')}%0A• *Keluhan:* ${encodeURIComponent(issue)}`;
-
-        window.open(`https://wa.me/${waNumber}?text=${text}`, '_blank');
+    function initSymptoms() {
+      const grid = document.getElementById('symptomGrid');
+      grid.textContent = '';
+      symptomsDB.forEach(s => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sym-btn';
+        btn.textContent = s.label;
+        btn.onclick = () => {
+          if (selectedSymptoms.includes(s.id)) {
+            selectedSymptoms = selectedSymptoms.filter(i => i !== s.id);
+            btn.classList.remove('active');
+          } else {
+            selectedSymptoms.push(s.id);
+            btn.classList.add('active');
+          }
+          runDiagnosis();
+        };
+        grid.appendChild(btn);
+      });
     }
-</script>
-<script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js');
-  }
-</script>
+
+    function runDiagnosis() {
+      const box = document.getElementById('diagResult');
+      if (!selectedSymptoms.length) {
+        box.style.display = 'none';
+        currentEstRange = 'Belum dipilih (Konsultasi dulu)';
+        document.getElementById('bookEstText').textContent = currentEstRange;
+        return;
+      }
+      const tier = document.getElementById('diagTier').value;
+      const items = symptomsDB.filter(s => selectedSymptoms.includes(s.id));
+      const totalEst = items.reduce((sum, i) => sum + i.base[tier], 0);
+      const actionsList = items.map(i => i.action).join(', ');
+      const timeList = items.length === 1 ? items[0].estTime : '± 1 - 3 Jam';
+      currentEstRange = formatRp(totalEst) + ' - ' + formatRp(totalEst * 1.15);
+
+      box.style.display = 'block';
+      box.textContent = '';
+
+      const rows = [
+        { k: 'Tindakan Layanan:', v: actionsList },
+        { k: 'Estimasi Waktu:', v: timeList },
+        { k: 'Perkiraan Biaya:', v: currentEstRange }
+      ];
+      rows.forEach(r => {
+        const div = document.createElement('div');
+        div.className = 'diag-row';
+        const sp1 = document.createElement('span');
+        sp1.style.color = 'var(--muted)';
+        sp1.textContent = r.k;
+        const st = document.createElement('strong');
+        st.style.textAlign = 'right';
+        st.textContent = r.v;
+        div.appendChild(sp1);
+        div.appendChild(st);
+        box.appendChild(div);
+      });
+
+      document.getElementById('bookEstText').textContent = currentEstRange;
+    }
+
+    function goToBooking() {
+      const model = document.getElementById('diagModel').value.trim();
+      if (model) document.getElementById('bookDevice').value = model;
+      if (selectedSymptoms.length) {
+        const items = symptomsDB.filter(s => selectedSymptoms.includes(s.id));
+        document.getElementById('bookIssue').value = items.map(i => i.label + ' (' + i.action + ')').join('\n');
+      }
+      switchTab('book', document.getElementById('nav-book'));
+    }
+
+    function sendBookingWA() {
+      const cust = document.getElementById('custName').value.trim() || 'Calon Pelanggan';
+      const device = document.getElementById('bookDevice').value.trim();
+      const issue = document.getElementById('bookIssue').value.trim();
+      if (!device || !issue) return alert('Isi merk/tipe HP dan keluhan terlebih dahulu.');
+
+      let msg = 'Halo Eki, saya ingin konsultasi / booking servis HP:\n\n';
+      msg += '• Nama: ' + cust + '\n';
+      msg += '• Tipe HP: *' + device + '*\n';
+      msg += '• Keluhan / Layanan:\n' + issue + '\n';
+      msg += '• Perkiraan Biaya Awal: *' + currentEstRange + '*\n\n';
+      msg += 'Mohon info ketersediaan jadwal & estimasi pastinya ya.';
+
+      window.open('https://wa.me/6287863054672' + '?text=' + encodeURIComponent(msg), '_blank');
+    }
+
+    initSymptoms();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+  </script>
 </body>
 </html>

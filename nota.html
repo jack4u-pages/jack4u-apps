@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FixLab Nota Resmi - Eki Zakaria</title>
+  <meta name="theme-color" content="#090d16" />
+  <link rel="manifest" href="manifest-nota.json" />
+  <link rel="icon" type="image/png" href="icon-512.png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090d16; --surface: #111827; --elev: #1e293b;
+      --text: #f8fafc; --muted: #94a3b8; --border: rgba(148,163,184,0.14);
+      --accent: #0ea5e9; --glow: rgba(14,165,233,0.18);
+      --success: #10b981; --danger: #ef4444;
+    }
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #f1f5f9; --surface: #ffffff; --elev: #f8fafc;
+      --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
+      --accent: #0284c7; --glow: rgba(2,132,199,0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 88px; transition: 0.25s; }
+    header {
+      background: rgba(17,24,39,0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+      padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100;
+    }
+    [data-theme="light"] header { background: rgba(255,255,255,0.92); }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border); }
+    .brand h1 { font-size: 1rem; font-weight: 700; }
+    .brand p { font-size: 0.72rem; color: var(--accent); font-weight: 600; }
+    .icon-btn {
+      background: var(--elev); border: 1px solid var(--border); color: var(--text);
+      width: 38px; height: 38px; border-radius: 11px; display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .container { max-width: 520px; margin: 0 auto; padding: 16px; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 16px; }
+    .card-title { font-size: 0.92rem; font-weight: 700; margin-bottom: 12px; }
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: 0.76rem; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--elev); color: var(--text); font-size: 0.9rem; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--glow); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn { width: 100%; padding: 12px; border: none; border-radius: 12px; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-outline { background: var(--elev); border: 1px solid var(--border); color: var(--text); }
+    .canvas-wrap {
+      background: #060911; border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px; margin-bottom: 12px; text-align: center;
+    }
+    canvas { max-width: 100%; height: auto; border-radius: 10px; display: block; margin: 0 auto; }
+    .history-card { background: var(--elev); border: 1px solid var(--border); border-radius: 14px; padding: 13px; margin-bottom: 10px; }
+    .tag { font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: rgba(16,185,129,0.15); color: var(--success); display: inline-block; }
+    .del-btn {
+      background: rgba(239,68,68,0.14); color: var(--danger); border: none;
+      padding: 6px 9px; border-radius: 8px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: rgba(17,24,39,0.92); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px; z-index: 100;
+    }
+    [data-theme="light"] .bottom-nav { background: rgba(255,255,255,0.95); }
+    .nav-item {
+      background: transparent; border: none; color: var(--muted); display: flex; flex-direction: column;
+      align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 600; padding: 6px 2px; cursor: pointer;
+    }
+    .nav-item svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .nav-item.active { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="icon-512.png" alt="Logo" />
+      <div>
+        <h1>FixLab Nota Resmi</h1>
+        <p>E-Receipt & Digital Verification</p>
+      </div>
+    </div>
+    <button type="button" class="icon-btn" id="themeToggle" title="Ganti Tema">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </header>
+
+  <div class="container">
+    <!-- TAB 1: BUAT NOTA RESMI -->
+    <div id="tab-create" class="tab-content active">
+      <div class="card">
+        <div class="card-title">Terbitkan Nota Digital Resmi</div>
+        <div class="row-2">
+          <div class="form-group">
+            <label>Nama Pelanggan</label>
+            <input type="text" id="nCust" placeholder="Misal: Pak Budi" />
+          </div>
+          <div class="form-group">
+            <label>No. WA Pelanggan</label>
+            <input type="tel" id="nPhone" placeholder="0812..." />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Merk & Tipe Perangkat</label>
+          <input type="text" id="nDevice" placeholder="Misal: Redmi Note 10 Pro (sweet)" />
+        </div>
+        <div class="form-group">
+          <label>Rincian Tindakan / Sparepart</label>
+          <textarea id="nService" rows="2" placeholder="Misal: Ganti LCD OG + Lem Ulang Presisi"></textarea>
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label>Total Biaya Resmi (Rp)</label>
+            <input type="number" id="nCost" placeholder="250000" />
+          </div>
+          <div class="form-group">
+            <label>Garansi Resmi</label>
+            <select id="nWarranty">
+              <option value="Tes di Tempat">Tes di Tempat</option>
+              <option value="7 Hari">7 Hari</option>
+              <option value="14 Hari" selected>14 Hari</option>
+              <option value="30 Hari">30 Hari</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Status Pembayaran</label>
+          <select id="nStatus">
+            <option value="LUNAS">LUNAS (Selesai)</option>
+            <option value="DP / UANG MUKA">DP / UANG MUKA</option>
+            <option value="TANDA TERIMA UNIT">TANDA TERIMA UNIT</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-accent" onclick="generateOfficialNota()">Buat Gambar Nota Resmi & Simpan</button>
+      </div>
+
+      <!-- HASIL RENDER GAMBAR NOTA RESMI -->
+      <div id="previewCard" class="card" style="display:none;">
+        <div class="card-title">Nota Digital Terverifikasi (Anti-Edit)</div>
+        <div class="canvas-wrap">
+          <canvas id="notaCanvas" width="720" height="960"></canvas>
+        </div>
+        <div class="row-2">
+          <button type="button" class="btn btn-outline" onclick="downloadNotaPNG()">Unduh Gambar (PNG)</button>
+          <button type="button" class="btn btn-success" onclick="shareNotaWA()">Kirim ke WA Pelanggan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: RIWAYAT NOTA TERBIT -->
+    <div id="tab-history" class="tab-content">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <div class="card-title" style="margin:0;">Arsip Nota Resmi</div>
+          <button type="button" class="del-btn" onclick="clearNotas()">Hapus Arsip</button>
+        </div>
+        <div id="notaHistoryList"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: CEK KEASLIAN KODE -->
+    <div id="tab-verify" class="tab-content">
+      <div class="card">
+        <div class="card-title">Verifikasi Keaslian Nota</div>
+        <p style="font-size:0.8rem; color:var(--muted); margin-bottom:12px;">
+          Masukkan data dari gambar nota pelanggan untuk memastikan kode tanda tangan digitalnya asli diterbitkan oleh sistemmu.
+        </p>
+        <div class="form-group">
+          <label>Nomor Invoice (Contoh: INV-20261231-842)</label>
+          <input type="text" id="vInv" placeholder="INV-..." />
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label>Nama Pelanggan</label>
+            <input type="text" id="vCust" placeholder="Nama di nota" />
+          </div>
+          <div class="form-group">
+            <label>Total Biaya (Angka Saja)</label>
+            <input type="number" id="vCost" placeholder="250000" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Kode Keaslian (6 Karakter di Bawah Nota)</label>
+          <input type="text" id="vSig" placeholder="Misal: EZ-9A4F" />
+        </div>
+        <button type="button" class="btn btn-accent" onclick="verifySignature()">Cek Keaslian Nota</button>
+        <div id="verifyResult" style="margin-top:12px; font-size:0.85rem; font-weight:700;"></div>
+      </div>
+    </div>
+        </div>
+  </div>
+
+  <!-- Bottom Navigation Bar -->
+  <nav class="bottom-nav">
+    <button type="button" class="nav-item active" id="nav-create" onclick="switchTab('create', this)">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <span>Buat Nota</span>
+    </button>
+    <button type="button" class="nav-item" id="nav-history" onclick="switchTab('history', this)">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span>Arsip Nota</span>
+    </button>
+    <button type="button" class="nav-item" id="nav-verify" onclick="switchTab('verify', this)">
+      <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+      <span>Verifikasi</span>
+    </button>
+  </nav>
+
+  <script>
+    const SECRET_SALT = 'EKI-FIXLAB-2026-AUTH';
+    const formatRp = (num) => 'Rp ' + Math.round(num).toLocaleString('id-ID');
+
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('nt_theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    themeToggle.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('nt_theme', next);
+    });
+
+    function switchTab(tabId, el) {
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      el.classList.add('active');
+      if (tabId === 'history') renderHistory();
+    }
+
+    function computeAuthCode(inv, cust, cost) {
+      const raw = (inv.trim().toUpperCase() + '|' + cust.trim().toLowerCase() + '|' + Math.round(cost) + '|' + SECRET_SALT);
+      let hash = 0;
+      for (let i = 0; i < raw.length; i++) {
+        hash = ((hash << 5) - hash) + raw.charCodeAt(i);
+        hash |= 0;
+      }
+      const hex = Math.abs(hash).toString(16).toUpperCase().padStart(6, '0').slice(0, 6);
+      return 'EZ-' + hex;
+    }
+
+    let currentNota = null;
+
+    function generateOfficialNota() {
+      const cust = document.getElementById('nCust').value.trim();
+      const phone = document.getElementById('nPhone').value.trim();
+      const device = document.getElementById('nDevice').value.trim();
+      const service = document.getElementById('nService').value.trim();
+      const cost = parseFloat(document.getElementById('nCost').value) || 0;
+      const warranty = document.getElementById('nWarranty').value;
+      const status = document.getElementById('nStatus').value;
+
+      if (!cust || !device || !service || cost <= 0) {
+        return alert('Lengkapi nama pelanggan, tipe HP, rincian layanan, dan total biaya.');
+      }
+
+      const now = new Date();
+      const ymd = now.getFullYear().toString() + String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0');
+      const rand = Math.floor(100 + Math.random() * 900);
+      const inv = 'INV-' + ymd + '-' + rand;
+      const dateStr = now.toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      const authCode = computeAuthCode(inv, cust, cost);
+
+      currentNota = { inv, cust, phone, device, service, cost, warranty, status, dateStr, authCode };
+
+      const archive = JSON.parse(localStorage.getItem('nt_archive') || '[]');
+      archive.unshift(currentNota);
+      localStorage.setItem('nt_archive', JSON.stringify(archive));
+
+      drawNotaCanvas(currentNota);
+      document.getElementById('previewCard').style.display = 'block';
+      document.getElementById('previewCard').scrollIntoView({ behavior: 'smooth' });
+    }
+    function drawNotaCanvas(data) {
+      const canvas = document.getElementById('notaCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+
+      ctx.fillStyle = '#0b1120';
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(24, 24, W - 48, H - 48);
+
+      ctx.fillStyle = '#0ea5e9';
+      ctx.fillRect(24, 24, W - 48, 10);
+
+      ctx.save();
+      ctx.translate(W / 2, H / 2);
+      ctx.rotate(-Math.PI / 6);
+      ctx.font = 'bold 54px sans-serif';
+      ctx.fillStyle = 'rgba(14, 165, 233, 0.05)';
+      ctx.textAlign = 'center';
+      ctx.fillText('EKI ZAKARIA • VERIFIED', 0, 0);
+      ctx.restore();
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 34px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('FIXLAB SERVIS & OPREK HP', 56, 95);
+
+      ctx.fillStyle = '#0ea5e9';
+      ctx.font = 'bold 20px sans-serif';
+      ctx.fillText('Official Digital Receipt • Eki Zakaria (jack4u-pages.github.io)', 56, 130);
+
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(56, 155);
+      ctx.lineTo(W - 56, 155);
+      ctx.stroke();
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '19px sans-serif';
+      ctx.fillText('No. Invoice:', 56, 198);
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 20px monospace';
+      ctx.fillText(data.inv, 230, 198);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '19px sans-serif';
+      ctx.fillText('Tanggal:', 56, 234);
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '19px sans-serif';
+      ctx.fillText(data.dateStr + ' WIB', 230, 234);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText('Pelanggan:', 56, 270);
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 21px sans-serif';
+      ctx.fillText(data.cust, 230, 270);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '19px sans-serif';
+      ctx.fillText('Perangkat:', 56, 306);
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = 'bold 21px sans-serif';
+      ctx.fillText(data.device, 230, 306);
+
+      ctx.fillStyle = '#111827';
+      ctx.fillRect(56, 340, W - 112, 210);
+      ctx.strokeStyle = '#1e293b';
+      ctx.strokeRect(56, 340, W - 112, 210);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = 'bold 18px sans-serif';
+      ctx.fillText('RINCIAN TINDAKAN / SPAREPART:', 80, 380);
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '21px sans-serif';
+      const words = data.service.split(' ');
+      let line = '';
+      let y = 420;
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + ' ';
+        if (ctx.measureText(testLine).width > W - 165 && n > 0) {
+          ctx.fillText(line, 80, y);
+          line = words[n] + ' ';
+          y += 32;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line, 80, y);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '19px sans-serif';
+      ctx.fillText('Garansi Layanan:', 56, 600);
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 20px sans-serif';
+      ctx.fillText(data.warranty, 230, 600);
+
+      ctx.strokeStyle = '#10b981';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(W - 290, 568, 234, 48);
+      ctx.fillStyle = '#10b981';
+      ctx.font = 'bold 20px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(data.status, W - 173, 599);
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(56, 645, W - 112, 95);
+      ctx.strokeStyle = '#0ea5e9';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(56, 645, W - 112, 95);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = 'bold 20px sans-serif';
+      ctx.fillText('TOTAL PEMBAYARAN', 82, 700);
+
+      ctx.fillStyle = '#10b981';
+      ctx.font = 'bold 34px sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(formatRp(data.cost), W - 82, 704);
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(56, 775, W - 112, 125);
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = 'bold 18px monospace';
+      ctx.fillText('DIGITAL SIGNATURE: ' + data.authCode, 80, 815);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '16px sans-serif';
+      ctx.fillText('Nota ini diterbitkan secara sah oleh Eki Zakaria.', 80, 848);
+      ctx.fillText('Perubahan angka tanpa kecocokan kode verifikasi dinyatakan tidak sah.', 80, 874);
+    }
+
+    function downloadNotaPNG() {
+      if (!currentNota) return;
+      const canvas = document.getElementById('notaCanvas');
+      const link = document.createElement('a');
+      link.download = currentNota.inv + '-' + currentNota.cust.replace(/\s+/g, '_') + '.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function shareNotaWA() {
+      if (!currentNota) return;
+      const canvas = document.getElementById('notaCanvas');
+      canvas.toBlob(async (blob) => {
+        const file = new File([blob], currentNota.inv + '.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: 'Nota Resmi ' + currentNota.inv,
+              text: 'Berikut nota resmi servis perangkat ' + currentNota.device + ' (' + currentNota.inv + '). Kode Verifikasi: ' + currentNota.authCode
+            });
+            return;
+          } catch (e) {}
+        }
+        downloadNotaPNG();
+        let cleanPhone = currentNota.phone.replace(/\D/g, '');
+        if (cleanPhone.startsWith('0')) cleanPhone = '62' + cleanPhone.slice(1);
+        const msg = 'Halo Kak *' + currentNota.cust + '*,\nBerikut rincian Nota Digital Resmi untuk perangkat *' + currentNota.device + '*:\n\n• No. Invoice: `' + currentNota.inv + '`\n• Layanan: ' + currentNota.service + '\n• Total: *' + formatRp(currentNota.cost) + '* (' + currentNota.status + ')\n• Garansi: ' + currentNota.warranty + '\n• Kode Keaslian: `' + currentNota.authCode + '`\n\n*(Gambar nota resmi baru saja terunduh, silakan lampirkan gambarnya di chat ini)*';
+        const waUrl = cleanPhone ? ('https://wa.me/' + cleanPhone + '?text=' + encodeURIComponent(msg)) : ('https://wa.me/' + encodeURIComponent(msg));
+        window.open(waUrl, '_blank');
+      }, 'image/png');
+    }
+
+    function renderHistory() {
+      const listEl = document.getElementById('notaHistoryList');
+      const archive = JSON.parse(localStorage.getItem('nt_archive') || '[]');
+      listEl.textContent = '';
+      if (!archive.length) {
+        const p = document.createElement('p');
+        p.style.cssText = 'font-size:0.84rem; color:var(--muted); text-align:center; padding:24px 0;';
+        p.textContent = 'Belum ada arsip nota resmi.';
+        listEl.appendChild(p);
+        return;
+      }
+      archive.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'history-card';
+        const top = document.createElement('div');
+        top.style.cssText = 'display:flex; justify-content:space-between; margin-bottom:4px;';
+        const strong = document.createElement('strong');
+        strong.style.fontSize = '0.88rem';
+        strong.textContent = item.inv + ' • ' + item.cust;
+        const code = document.createElement('span');
+        code.className = 'tag';
+        code.textContent = item.authCode;
+        top.appendChild(strong);
+        top.appendChild(code);
+
+        const desc = document.createElement('div');
+        desc.style.cssText = 'font-size:0.78rem; color:var(--muted); margin-bottom:6px;';
+        desc.textContent = item.device + ' — ' + item.service + ' (' + formatRp(item.cost) + ')';
+
+        const btnReprint = document.createElement('button');
+        btnReprint.className = 'btn btn-outline';
+        btnReprint.style.cssText = 'padding:7px; font-size:0.78rem;';
+        btnReprint.textContent = 'Tampilkan Ulang Gambar Nota';
+        btnReprint.onclick = () => {
+          currentNota = item;
+          drawNotaCanvas(item);
+          switchTab('create', document.getElementById('nav-create'));
+          document.getElementById('previewCard').style.display = 'block';
+          document.getElementById('previewCard').scrollIntoView({ behavior: 'smooth' });
+        };
+
+        card.appendChild(top);
+        card.appendChild(desc);
+        card.appendChild(btnReprint);
+        listEl.appendChild(card);
+      });
+    }
+
+    function clearNotas() {
+      if (confirm('Hapus seluruh arsip nota?')) {
+        localStorage.removeItem('nt_archive');
+        renderHistory();
+      }
+    }
+
+    function verifySignature() {
+      const inv = document.getElementById('vInv').value.trim();
+      const cust = document.getElementById('vCust').value.trim();
+      const cost = parseFloat(document.getElementById('vCost').value) || 0;
+      const sig = document.getElementById('vSig').value.trim().toUpperCase();
+      const resEl = document.getElementById('verifyResult');
+
+      if (!inv || !cust || cost <= 0 || !sig) {
+        return alert('Isi semua kolom verifikasi terlebih dahulu.');
+      }
+      const expected = computeAuthCode(inv, cust, cost);
+      if (sig === expected) {
+        resEl.style.color = 'var(--success)';
+        resEl.textContent = '✅ VALID & ASLI! Kode tanda tangan digital cocok dengan data transaksi.';
+      } else {
+        resEl.style.color = 'var(--danger)';
+        resEl.textContent = '❌ TIDAK VALID! Data telah diubah atau nota bukan diterbitkan oleh sistem resmi.';
+      }
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>

@@ -1,15 +1,19 @@
 {
+  "id": "/jack4u-apps/kalkulator.html",
   "name": "Kalkulator Dagang - Eki Zakaria",
-  "short_name": "Kalkulator",
+  "short_name": "Kalkulator Dagang",
+  "description": "Aplikasi kasir cepat, hitung HPP, margin keuntungan, dan biaya admin marketplace.",
   "start_url": "./kalkulator.html",
+  "scope": "./kalkulator.html",
   "display": "standalone",
   "background_color": "#090d16",
   "theme_color": "#090d16",
   "icons": [
     {
-      "src": "./icon-512.png",
+      "src": "icon-512.png",
       "sizes": "1024x1024",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }

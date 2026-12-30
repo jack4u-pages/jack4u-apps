@@ -1,15 +1,19 @@
 {
-  "name": "To-Do List Harian - Eki Zakaria",
+  "id": "/jack4u-apps/todolist.html",
+  "name": "TaskFlow To-Do - Eki Zakaria",
   "short_name": "To-Do List",
+  "description": "Aplikasi manajemen tugas, target harian, dan jadwal kerja modern.",
   "start_url": "./todolist.html",
+  "scope": "./todolist.html",
   "display": "standalone",
   "background_color": "#090d16",
   "theme_color": "#090d16",
   "icons": [
     {
-      "src": "./icon-512.png",
+      "src": "icon-512.png",
       "sizes": "1024x1024",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
