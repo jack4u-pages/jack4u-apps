@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jack4u-apps-v2';
+const CACHE_NAME = 'jack4u-apps-v3';
 const urlsToCache = [
   './',
   './index.html',
@@ -13,22 +13,22 @@ const urlsToCache = [
   './icon-512.png'
 ];
 
-// 1. Install & simpan semua file ke cache
-self.addEventListener('install', event => {
+self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => {
-      return cache.addAll(urlsToCache);
+    caches.open(CACHE_NAME).then((cache) => {
+      return Promise.allSettled(
+        urlsToCache.map((url) => cache.add(url))
+      );
     })
   );
 });
 
-// 2. Hapus cache versi lama saat update
-self.addEventListener('activate', event => {
+self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then(cacheNames => {
+    caches.keys().then((cacheNames) => {
       return Promise.all(
-        cacheNames.map(cache => {
+        cacheNames.map((cache) => {
           if (cache !== CACHE_NAME) {
             return caches.delete(cache);
           }
@@ -38,20 +38,19 @@ self.addEventListener('activate', event => {
   );
 });
 
-// 3. Strategi Cache-First (Tetap jalan meski di-refresh saat offline)
-self.addEventListener('fetch', event => {
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
   event.respondWith(
-    caches.match(event.request, { ignoreSearch: true }).then(response => {
-      // Jika ada di cache, langsung tampilkan (meski di-pull-to-refresh)
-      if (response) {
-        return response;
-      }
-      // Jika tidak ada di cache, coba ambil dari internet
-      return fetch(event.request).catch(() => {
-        // Fallback jika offline total
-        if (event.request.mode === 'navigate') {
-          return caches.match('./index.html');
+    caches.match(event.request, { ignoreSearch: true }).then((cachedResponse) => {
+      if (cachedResponse) return cachedResponse;
+      return fetch(event.request).then((networkResponse) => {
+        if (networkResponse && networkResponse.status === 200) {
+          const responseClone = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put(event.request, responseClone);
+          });
         }
+        return networkResponse;
       });
     })
   );
