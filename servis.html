@@ -95,6 +95,11 @@
   </style>
 </head>
 <body>
+  <!-- Tombol Instal PWA Otomatis -->
+<button id="btnInstall" style="display: none; background: #2563eb; color: #ffffff; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; margin: 10px 0; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">
+  📲 Instal Aplikasi
+</button>
+
   <header>
     <div class="brand">
       <img src="icon-512.png" alt="Logo" />
@@ -337,5 +342,34 @@
       window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
     }
   </script>
+  <script>
+  let deferredPrompt;
+  const btnInstall = document.getElementById('btnInstall');
+
+  // Munculkan tombol jika aplikasi siap diinstal & belum terinstal
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    btnInstall.style.display = 'inline-block';
+  });
+
+  // Jalankan pop-up instalasi resmi browser saat tombol diklik
+  btnInstall.addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        btnInstall.style.display = 'none';
+      }
+      deferredPrompt = null;
+    }
+  });
+
+  // Sembunyikan tombol otomatis setelah instalasi selesai
+  window.addEventListener('appinstalled', () => {
+    btnInstall.style.display = 'none';
+  });
+</script>
+
 </body>
 </html>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jack4u-apps-v3';
+const CACHE_NAME = 'jack4u-apps-v4';
 const urlsToCache = [
   './',
   './index.html',
